@@ -1,0 +1,171 @@
+"
+<p>
+	<span style="background-color: rgb(255, 255, 255);">
+		We operate under these set of core values to guide us on our mission and activities.
+	</span>
+</p>
+<p>
+	<br>
+</p>
+<ol>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+		Excellence: 
+		<span style="background-color: rgb(255, 255, 255);">We pursue the highest standards in all we do.</span>
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+		Innovation: 
+		<span style="background-color: rgb(255, 255, 255);">We foster creativity to solve real-world problems.</span>
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+		Team Work: 
+		<span style="background-color: rgb(255, 255, 255);">We work with others to achieve greater impact.</span>
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+		Purpose: 
+		<span style="background-color: rgb(255, 255, 255);">Empowering the Future Through Knowledge and Research.</span>
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+		Integrity: 
+		<span style="background-color: rgb(255, 255, 255);">Guided by Principles, Accountability, Transparency and Trustworthy.</span>
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+		Professionalism: 
+		<span style="background-color: rgb(255, 255, 255);">Standard, Precision and Poise. Committed to Quality, Driven by Ethics.</span>
+	</li>
+</ol>
+<p>
+	<br>
+</p>
+"
+
+"
+<h3 class="ql-align-center">
+	<strong style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">ENGR.(DR) SADIQ UMAR ABUBAKAR, FNSE, FNISEng</strong>
+</h3>
+<p class="ql-align-center">
+	<br>
+</p>
+<p class="ql-align-center">
+	<span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">THE DIRECTOR, CENTER FOR SATELLITE TECHNOLOGY DEVELOPMENT, CSTD</span>
+</p>
+<p class="ql-align-center">
+	<br>
+</p>
+<p class="ql-align-center">
+	<span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+			Under the visionary leadership of Dr. Sadiq Umar, the director of CSTD, 
+			the centre is repositioning itself as an engine of national development. The centre has prioritised community outreach to address
+			grassroots challenges and stimulate the academic interest in satellite systems. Dr. Umar’s key focus is incentivising research 
+			activities that accelerate sustainable national development. Hence, the management and staff of CSTD emphasise the importance of research, 
+			innovation, and partnerships with universities and research institutions to deepen its culture of research and innovation.
+	</span>
+</p>
+<p>
+	<br>
+</p>
+"
+"
+<h3>
+	<span style="color: rgb(0, 0, 0);">
+		Satellite Systems; Research, Development and Innovation; Satellite Missions &amp; Data Communication; Finance and Account; ICT; Spacecraft Structure &amp; Mechanisms; Spacecraft Aerodynamics and Control; Administration; Ground Segment; Directorate
+	</span>
+</h3>
+"
+"
+<p>
+	<span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+		Our Projects: Advancing satellite platforms, remote sensing, and mission operations
+	</span>
+</p>
+<p>
+	<span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+		Research on Sustainable Energy Systems: Exploring renewable energy through satellite-enabled technologies.
+	</span>
+</p>
+<p>
+	<span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">
+		Global Partnerships: Collaborating with international agencies to expand innovation and impact.
+	</span>
+</p>
+<p class="ql-align-center">
+	<br>
+</p>
+<p>
+	<br>
+</p>
+"
+"
+<h3>
+	<span style="color: rgb(22, 101, 52);">Establishment</span>
+</h3>
+<p>
+	<span style="color: rgb(55, 65, 81);">
+		The Centre for Satellite Technology Development (CSTD) is the heartbeat of NASRDA, established under Nigeria's National Space Policy. It focuses on designing, developing, and testing satellite systems for missions like Earth Observation and Communication.;</span>
+</p>
+<p>
+	<br>
+</p>
+<h3>
+	<span style="color: rgb(22, 101, 52);">Milestones</span>
+</h3>
+<p>
+	<span style="color: rgb(55, 65, 81);">Since 2001, CSTD has led satellite missions like NigeriaSat-1, NigeriaSat-2, and NigComSat-1R, working with foreign experts to strengthen Nigeria’s space capacity.;</span>
+</p>
+<p>
+	<br>
+</p>
+<h3>
+	<span style="color: rgb(22, 101, 52);">Development Impact</span>
+</h3>
+<p>
+	<span style="color: rgb(55, 65, 81);">CSTD’s satellites serve diverse sectors: defense, agriculture, education, disaster management, and navigation — aiding national development efforts.;</span>
+</p>
+<p>
+	<br>
+</p>
+<h3>
+	<span style="color: rgb(22, 101, 52);">Global Outlook</span>
+</h3>
+<p>
+	<span style="color: rgb(55, 65, 81);">The space economy is expected to reach £490 billion by 2030. CSTD aims to position Nigeria for leadership in satellite-driven solutions across Africa.;</span>
+</p>
+<p>
+	<br>
+</p>
+<h3>
+	<span style="color: rgb(22, 101, 52);">Strategic Planning</span>
+</h3>
+<p>
+	<span style="color: rgb(55, 65, 81);">The 2022–2026 Strategic and Implementation Plan (SIP) outlines objectives to help CSTD align with NASRDA’s continental vision.;</span>
+</p>
+<p>
+	<br>
+</p>
+<ol>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+			Years of Excellence
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+			Engineers Trained
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+			Satellite Projects
+	</li>
+	<li data-list="bullet">
+		<span class="ql-ui" contenteditable="false"></span>
+			International Partners
+	</li>
+</ol>
+<p>
+	<br>
+</p>
+"

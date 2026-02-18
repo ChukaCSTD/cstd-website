@@ -1,0 +1,986 @@
+import { useRef, useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { FaPlay, FaPause, FaTrophy, FaThumbsUp, } from "react-icons/fa";
+import { FaHandshake, FaPeopleGroup } from "react-icons/fa6";
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/solid";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { EffectCoverflow, Pagination } from "swiper/modules";
+import useRevealOnScroll from "../components/RevealnScroll";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+import "swiper/css/pagination";
+import { Flip, ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+import sadqUmarImg from '../assets/images/Eng-Sadq-Umar.jpg';
+import nigImg from "../assets/images/earth-africa2.png"
+import partners from "../assets/images/partnership.png"
+import engineers from "../assets/images/graduates.png"
+import projects from "../assets/images/satellite.png"
+import years from "../assets/images/2025.png"
+
+import excellence from "../assets/images/excellence.png"
+import innovation from "../assets/images/innovation.png"
+import teamwork from "../assets/images/collaboration.png"
+import purpose from "../assets/images/purpose.png"
+import integrity from "../assets/images/integrity.png"
+import professionalism from "../assets/images/professionals.png"
+
+import projectImg from '../assets/images/drone-2879538_1280.jpg';
+import environmentImg from '../assets/images/environment-7412967_1280.jpg';
+import partnershipImg from '../assets/images/pbusiness-7768170_1280.jpg';
+
+import {departmentsDetails, homeImages} from '../utils/images';
+// import { set } from "react-datepicker/dist/date_utils";
+
+const Home = () => {
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play();
+    }
+  }, []);
+
+  const togglePlayPause = () => {
+    if (isPlaying) {
+      videoRef.current.pause();
+    } else {
+      videoRef.current.play();
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const toggleFaq = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
+  const images = homeImages
+
+  const [open, setOpen] = useState(null);
+
+  const toggle = (index) => {
+    setOpen(open === index ? null : index);
+  };
+
+  const values = [
+    { title: "EXCELLENCE", content: "We pursue the highest standards in all we do.", profile: excellence },
+    { title: "INNOVATION", content: "We foster creativity to solve real-world problems.", profile: innovation },
+    { title: "TEAM WORK", content: "We work with others to achieve greater impact.", profile: teamwork },
+    { title: "PURPOSE", content: "Empowering the Future Through Knowledge and Research.", profile: purpose },
+    { title: "INTEGRITY", content: "Guided by Principles, Accountability, Transparency and Trustworthy.", profile: integrity },
+    { title: "PROFESSIONALISM", content: "Standard, Precision and Poise. Committed to Quality, Driven by Ethics.", profile: professionalism },
+
+  ];
+
+  const departments = departmentsDetails
+  
+
+
+  const faqs = [
+    {
+      question: "WHAT IS THE MAIN FUNCTION OF CSTD WITHIN NASRDA?",
+      answer: "The Center for Satellite Technology Development (CSTD) is one of the strategic activity centers under the National Space Research and Development Agency (NASRDA). Its primary function is to design, develop, test, and integrate satellite systems and related technologies in Nigeria. CSTD also plays a leading role in building local capacity through technical training, satellite engineering research, and technology transfer programs, helping Nigeria move toward self-reliance in space technology.",
+    },
+    {
+      question:
+        "HAS CSTD SUCCESSFULLY BUILT OR CONTRIBUTED TO ANY SATELLITE PROJECTS?",
+      answer: " Yes. CSTD has contributed significantly to several of Nigeria’s satellite missions. Notably, it played a vital role in: NigeriaSat-2: A high-resolution Earth observation satellite. NigeriaSat-X: A technology demonstration satellite built by Nigerian engineers trained in the UK and at CSTD. TUBESAT-1: A nanosatellite built locally in collaboration with international partners.These projects showcase Nigeria’s growing technical capability in satellite design, integration, and systems testing.   ",
+    },
+    {
+      question:
+        "WAS ONE OF NIGERIA'S SATELLITE REALLY “MISSING”?",
+      answer: "No, Nigeria has never lost a satellite in the literal sense of it being “missing” in space. The confusion often comes from media misinterpretations or public misconceptions about satellite operations.The specific case people often refer to involves NigeriaSat-1, launched in 2003. It completed its operational lifespan and was decommissioned in 2012—well beyond its expected 5-year service life. It was not “lost” but retired after successfully serving its purpose in Earth observation and disaster monitoring.Satellites operate in Low Earth Orbit (LEO), and after their functional life ends, they either remain as space debris in orbit or are deorbited depending on the mission design. The idea that a satellite went “missing” implies failure or disappearance, which did not happen with any satellite developed or managed by NASRDA or CSTD.",
+    },
+  ];
+
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const newErrors = {};
+    if (!formData.name.trim()) newErrors.name = 'Name is required';
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Enter a valid email';
+    }
+    if (!formData.message.trim()) newErrors.message = 'Message is required';
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: '' });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validate()) {
+      toast.success('Form submitted successfully!');
+      setFormData({ name: '', email: '', message: '' });
+      setErrors({});
+    }
+  };
+
+    const { hash } = useLocation();
+
+////////////////////////////ADELSON CODE///////////////////////////////////////////
+
+const [isRevealAbout, setIsRevealAbout] = useState(false);
+const [isRevealValue, setIsRevealValue] = useState(false);
+const [isRevealDept, setIsRevealDept] = useState(false);
+const [isRevealFAQ, setIsRevealFAQ] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const target = document.getElementById("about-section");
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.8) {
+        setIsRevealAbout(true);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const target = document.getElementById("value-section");
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.8) {
+        setIsRevealValue(true);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const target = document.getElementById("dept-section");
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.8) {
+        setIsRevealDept(true);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const target = document.getElementById("FAQ-section");
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.8) {
+        setIsRevealFAQ(true);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+const StatNumber = ({ target }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    let observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                current = target;
+                clearInterval(timer);
+              }
+              setCount(Math.floor(current));
+            }, 30);
+
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 } // Trigger when 50% visible
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => {
+      if (ref.current) observer.unobserve(ref.current);
+    };
+  }, [target]);
+
+    return (
+      <div ref={ref} className="stat-number text-4xl font-bold text-blue-600">
+        {count}
+      </div>
+    );
+}
+  return (
+    <div className="mt-16">
+      {/* Banner Video Section */}
+      <div id="home">
+        <div  className="relative w-full h-screen">
+        {/* Video Background */}
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover"
+              src="https://cdn.pixabay.com/video/2020/04/30/37713-414754681_large.mp4"
+              type="video/mp4"
+              muted
+              loop
+              autoPlay
+            />
+        <div className="absolute inset-0 flex flex-col items-center space-y-3 justify-center text-center text-white bg-black bg-opacity-40 px-4">
+          <h1 className="text-3xl md:text-5xl px-20 font-bold mb-8">
+            CENTER FOR SATELLITE TECHNOLOGY DEVELOPEMENT
+          </h1>
+          <p className="mx-auto px-44">Pioneering Nigeria's space frontier through advanced satellite technology, cutting-edge research, and innovation that propels our nation toward a sustainable space-based future.</p>
+          <a
+            href="/about"
+            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-md shadow-md transition duration-300"
+          >
+            ABOUT US
+          </a>
+        </div>
+        <button
+          onClick={togglePlayPause}
+          className="absolute bottom-4 right-4 p-3 bg-gray-800 bg-opacity-50 text-white rounded-full shadow-md hover:bg-gray-700 transition duration-300"
+        >
+          {isPlaying ? <FaPause size={20} /> : <FaPlay size={20} />}
+        </button>
+      </div>      
+      
+      <section>
+        <div className={`container text-black bg-blue-50 p-8`} id="about-section">
+          <div className="grid grid-cols-2 gap-5">
+            <div className={`about-content col-span-1 ${!isRevealAbout ? "hidden" : "slide-in-left block overflow-hidden"}`}>
+              <h2 className="header">About CSTD</h2>
+              <p>The Center for Satellite Technology Development (CSTD) is a leading arm of NASRDA, dedicated to building Nigeria's capacity in satellite design, development, and innovation. As a key contributor to national space programs like NigeriaSat-1, NigeriaSat-2, and the NigeriaEduSat project, CSTD plays a vital role in applying satellite technology for environmental monitoring, agriculture, security, and communication.</p>
+              <p>We work closely with international partners and local institutions to advance Nigeria's space capabilities through space science. With a strong focus on innovation and knowledge transfer, CSTD is shaping the future of Nigeria's space technology and empowering the next generation of aerospace professionals.</p>
+              <div className="about-stats">
+                  <div className="stat-item">
+                    <div className="flex items-center justify-center space-x-5">
+                      <StatNumber target={20} />
+                      <img src={years} width={40} alt="" />
+                    </div>
+                      <p className="stat-label">Years of Excellence</p>
+                  </div>
+                  <div className="stat-item">
+                    <div className="flex items-center justify-center space-x-5">
+                      <StatNumber target={500} />
+                      <img src={engineers} width={40} alt="" />
+                    </div>
+                      <p className="stat-label">Engineers Trained</p>
+                  </div>
+                  <div className="stat-item">
+                    <div className="flex items-center justify-center space-x-5">
+                      <StatNumber target={15} />
+                      <img src={projects} width={40} alt="" />
+                    </div>
+                      
+                      <p className="stat-label">Satellite Projects</p>
+                  </div>
+                  <div class="stat-item">
+                    <div className="flex items-center justify-center space-x-5">
+                      <StatNumber target={50} />
+                      <img src={partners} width={40} alt="" />
+                    </div>
+                      <p className="stat-label">International Partners</p>
+                  </div>
+              </div>
+          </div>
+          <div className={`about-content bg-blue-50 col-span-1 ${!isRevealAbout ? "hidden" : "slide-in-right overflow-hidden"}`}>
+            <div className="about-visual bg-blue-50">
+              <img src={nigImg} className="flex icon w-[24rem]" alt="Image not Available" />
+            </div>
+          </div>
+          </div>                
+        </div>
+      </section>
+
+      <section>
+        <div className="space-y-10 bg-gradient-to-b from-blue-50 via-transparent to-blue-50 p-2" id={"value-section"}>
+          <h2 className="text-4xl font-bold header text-center">OUR VALUES</h2>
+          <p className="text-gray-800 text-center">We operate under this set of core values to guide us on our mission and activities.</p>
+          <div className={`grid grid-cols-3 gap-6 px-20 py-10 ${!isRevealValue ? "hidden" : "slide-in-top block overflow-hidden"}`}>
+             {values.map((val, index) => (
+              <div key={index} className="value-card text-black rounded-lg col-span-1 items-center flex flex-col space-y-4">
+                <div className="border rounded-lg p-10">
+                  {open === index ? (
+                  <button onClick={()=>toggle(index)} className="w-full flex justify-center items-center px-4 py-3 font-semibold">
+                    <div className="flex flex-col space-y-5">
+                      <img src={val.profile} className="w-28" alt="Image Profile" />
+                      <p>
+                        {val.title}
+                      </p>
+                    </div>
+                  </button>
+                  ) : (
+                  <button onClick={() => toggle(index)} className="w-full flex justify-center items-center px-4 py-3 font-semibold">
+                    <div className="flex flex-col space-y-5">
+                      <img src={val.profile} className="w-28" alt="Image Profile" />
+                      <p>
+                        {val.title}
+                      </p>
+                    </div>
+                  </button>  
+                  )}
+                
+                <div className={`transition-all duration-300 overflow-hidden ${open === index ? "max-h-40" : "max-h-0"}`}>
+                  <div className="px-4 pb-4 text-sm text-gray-700">{val.content}</div>
+                </div>
+                </div>
+              </div>
+            ))}          
+          </div>
+        </div>
+      </section>
+      
+      <section>
+        <div id="leadership" className="space-y-10 p-8 bg-blue-50">
+          <div  className="py-10 bg-blue-50 px-4">
+            <div className="mb-10 text-black flex flex-col gap-5">
+              <h1 className="text-4xl text-center header font-bold">Our Leadership</h1>
+              <p className="p-12 text-center">Visionary leadership driving Nigeria's space technology advancement</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-5 border rounded-lg p-6 shadow-lg bg-gradient-to-r from-blue-950 via-transparent to-blue-50">   
+              <div className="flex items-center justify-center col-span-2">
+                <img
+                  src={sadqUmarImg}
+                  alt="CSTD CEO"
+                  className="h-[300px] object-cover"
+                />
+              </div>
+
+              <div className="flex flex-col justify-center text-center px-8 md:px-16 col-span-3">                
+                <h1 className="text-lg font-bold text-black mb-4">ENGR.(DR) SADIQ UMAR ABUBAKAR, FNSE, FNISEng</h1>
+                <p className="text-lg text-black mb-6">
+                  THE DIRECTOR, CENTER FOR SATELLITE TECHNOLOGY DEVELOPMENT, CSTD
+                </p>
+                <p className="text-black font-semibold text-lg">
+                  Under the visionary leadership of Dr. Sadiq Umar, the director of CSTD, the centre is repositioning itself as an engine of national development. The centre has prioritised community outreach to address grassroots challenges and stimulate the academic interest in satellite systems.
+
+                  Dr. Umar’s key focus is incentivising research activities that accelerate sustainable national development. Hence, the management and staff of CSTD emphasise the importance of research, innovation, and partnerships with universities and research institutions to deepen its culture of research and innovation.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+      
+      <section  className="bg-blue-50 py-4 px-4 text-white" id="departments">
+        <div className="my-10" id="dept-section">
+          <h2 className="text-4xl font-bold text-center header">Our Departments</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto my-20 px-32">
+            {departments.map((dept, index) => (
+              <div key={index} className={`relative bg-white text-black rounded-lg shadow-2xl value-card ${!isRevealDept ? "hidden" : "slide-in-top block overflow-hidden"}`}>
+                {/* Image Div */}
+                  <img
+                    src={dept.image}
+                    alt={dept.title}
+                    className="w-full h-[45%] rounded-t-lg object-cover"
+                  />
+                {/* Title */}
+                <h3 className="text-center text-lg font-semibold mb-2 p-6">{dept.title}</h3>
+
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      
+     <section>
+      <div id="key-initiatives">
+        <div  className="bg-blue-50 px-4 text-white">
+          <h2 className="text-4xl font-bold text-center mb-20 header">
+            Our Key Initiatives
+          </h2>
+          <div className="max-w-7xl mx-auto grid grid-cols-1 px-20 md:grid-cols-3 gap-8">
+            {/* Project 1 */}
+            <div className="flex flex-col items-center text-center">
+              <img
+                src={projectImg}
+                alt="Our Projects"
+                className="rounded-lg shadow-md mb-4"
+              />
+              <h3 className="text-xl font-semibold text-black">Our Projects</h3>
+              <p className="text-sm mt-2 text-black">
+                Advancing satellite platforms, remote sensing, and mission operations.
+              </p>
+            </div>
+
+            {/* Project 2 */}
+            <div className="flex flex-col items-center text-center">
+              <img
+                src={environmentImg}
+                alt="Research on Sustainable Energy Systems"
+                className="rounded-lg shadow-md mb-4"
+              />
+              <h3 className="text-xl font-semibold text-black">Research on Sustainable Energy Systems</h3>
+              <p className="text-sm mt-2 text-black ">
+                Exploring renewable energy through satellite-enabled technologies.
+              </p>
+            </div>
+
+            {/* Project 3 */}
+            <div className="flex flex-col items-center text-center">
+              <img
+                src={partnershipImg}
+                alt="Global Partnerships"
+                className="rounded-lg shadow-md mb-4"
+              />
+              <h3 className="text-xl font-semibold text-black">Global Partnerships</h3>
+              <p className="text-sm mt-2 text-black">
+                Collaborating with international agencies to expand innovation and impact.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>    
+     </section>
+
+      <section>
+        <div id="gallery">
+          <div  className="py-16 bg-gradient-to-b from-blue-50 via-transparent to-blue-50  flex justify-center">
+            <div className="w-full max-w-6xl px-4">
+              <h2 className="text-4xl header font-bold text-center mb-10">Gallery</h2>
+
+              <Swiper
+                effect="coverflow"
+                grabCursor={true}
+                centeredSlides={true}
+                slidesPerView="auto"
+                coverflowEffect={{
+                  rotate: 30,
+                  stretch: 0,
+                  depth: 100,
+                  modifier: 1,
+                  slideShadows: true,
+                }}
+                pagination={{
+                  clickable: true,
+                }}
+                modules={[EffectCoverflow, Pagination]}
+                className="rounded-lg"
+              >
+                {images.map((image, index) => (
+                  <SwiperSlide
+                    key={index}
+                    className="flex justify-center items-center w-[300px] md:w-[400px] lg:w-[500px]"
+                  >
+                    <img
+                      src={image}
+                      alt={`Slide ${index + 1}`}
+                      className="rounded-lg shadow-xl w-full h-[600px] object-cover"
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+
+              {/* Custom Pagination Bullet Styling */}
+              <style>
+                {`
+            .swiper-pagination-bullet {
+              background-color: white;
+              width: 12px;
+              height: 12px;
+              opacity: 0.6;
+              transition: opacity 0.3s ease, transform 0.3s ease;
+            }
+            .swiper-pagination-bullet-active {
+              background-color: #3b82f6; /* Tailwind's blue-500 */
+              opacity: 1;
+              transform: scale(1.2);
+            }
+          `}
+              </style>
+            </div>
+          </div>
+        </div>
+      </section>
+     
+      <section>
+        <div id="latest-news">
+          <div className="bg-gradient-to-b from-blue-50 via-transparent to-blue-50  py-16 px-4">
+            <h2 className="text-4xl text-center header font-bold  mb-12">Latest News</h2>
+
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* News Item 1 */}
+              <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
+                <img
+                  src="https://cdn.pixabay.com/photo/2015/10/28/16/36/raisting-satellite-1010862_1280.jpg"
+                  alt="Satellite Launch"
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="text-xl font-semibold mb-2">New Satellite Launch Announced</h3>
+                  <p className="text-sm text-black">The agency confirms the launch date for its newest Earth observation satellite.</p>
+                </div>
+              </div>
+
+              {/* News Item 2 */}
+              <div className="bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition">
+                <h3 className="text-xl font-semibold mb-2">CSTD Hosts Innovation Workshop</h3>
+                <p className="text-sm text-black">
+                  Researchers gathered to explore future technologies in climate monitoring, AI, and nanosatellite systems.
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet porro temporibus debitis quos ratione ex, sapiente aspernatur nemo dignissimos esse, alias culpa veritatis officia obcaecati molestias non reiciendis quam repudiandae.
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Illo vitae, dicta sint aliquam quam neque ipsum fugiat eos commodi ratione, veritatis provident voluptatem placeat molestiae consectetur odio aliquid quae suscipit?
+                </p>
+              </div>
+
+              {/* News Item 3 */}
+              <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
+                <img
+                  src="https://cdn.pixabay.com/photo/2012/11/28/09/08/mars-67522_1280.jpg"
+                  alt="Research Collaboration"
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="text-xl font-semibold mb-2">Nigeria Partners with EU on Space Tech</h3>
+                  <p className="text-sm text-black">A new partnership with the European Union aims to boost R&D in sustainable satellite systems.</p>
+                </div>
+              </div>
+
+              {/* News Item 4 */}
+              <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
+                <img
+                  src="https://cdn.pixabay.com/photo/2022/01/09/10/19/satellite-6925679_1280.jpg"
+                  alt="Tech Demo"
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="text-xl font-semibold mb-2">Technology Demonstration in Abuja</h3>
+                  <p className="text-sm text-black">Live demo of unmanned aerial systems for disaster response and agriculture mapping.</p>
+                </div>
+              </div>
+
+              {/* News Item 5 */}
+              <div className="bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition">
+                <h3 className="text-xl font-semibold mb-2">CSTD Scientist Wins Award</h3>
+                <p className="text-sm text-black">
+                  Dr. Adewale received the KARI innovation medal for outstanding contributions in nanosatellite development.
+                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Magni facilis facere natus quae. Perspiciatis, ea blanditiis amet nihil eius qui rerum aut ad illum doloremque quisquam quae quam iure suscipit.
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores obcaecati ea ipsam voluptates consectetur minima repudiandae facere, explicabo, enim reiciendis deleniti vitae totam. Ducimus recusandae ipsam, iusto veniam quisquam incidunt.
+                </p>
+              </div>
+
+              {/* News Item 6 */}
+              <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition">
+                <img
+                  src="https://cdn.pixabay.com/photo/2012/11/28/11/25/satellite-67718_1280.jpg"
+                  alt="STEM Outreach"
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-4">
+                  <h3 className="text-xl font-semibold mb-2">STEM Outreach Hits 50 Schools</h3>
+                  <p className="text-sm text-black">The space center reaches students nationwide with its science and satellite education campaign.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div id="FAQ-section">
+          <div  className="bg-gradient-to-b from-blue-50 via-transparent to-blue-50  py-16 px-4 lg:px-20 grid grid-cols-1 text-black lg:grid-cols-2 gap-10">
+            <div className={`col-span-1 ${!isRevealFAQ ? "hidden" : "slide-in-left overflow-hidden"}`}>
+              <h2 className="text-2xl font-bold text-center header mb-6">FAQS</h2>
+              {faqs.map((faq, index) => (
+                <div
+                  key={index}
+                  className="border border-gray-300 mb-4 p-4 rounded-md cursor-pointer bg-white shadow"
+                  onClick={() => toggleFaq(index)}
+                >
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-bold text-lg">{faq.question}</h3>
+                    <span className="text-xl">{openIndex === index ? "▲" : "▼"}</span>
+                  </div>
+                  {openIndex === index && (
+                    <p className="mt-2 text-gray-700">{faq.answer}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className={`col-span-1 ${!isRevealFAQ ? "hidden" : "slide-in-right overflow-hidden"}`}>
+              <h2 className="text-2xl font-bold header mb-6 text-center">HAVE QUESTIONS?</h2>
+              <form className="space-y-4" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Name"
+                      className="border border-gray-300 px-4 py-2 w-full rounded-md"
+                      value={formData.name}
+                      onChange={handleChange}
+                    />
+                    {errors.name && <p className="text-red-600 text-sm mt-1">{errors.name}</p>}
+                  </div>
+                  <div>
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Email"
+                      className="border border-gray-300 px-4 py-2 w-full rounded-md"
+                      value={formData.email}
+                      onChange={handleChange}
+                    />
+                    {errors.email && <p className="text-red-600 text-sm mt-1">{errors.email}</p>}
+                  </div>
+                </div>
+                <div>
+                  <textarea
+                    name="message"
+                    placeholder="Enter Your Message"
+                    className="border border-gray-300 px-4 py-2 w-full rounded-md h-32"
+                    value={formData.message}
+                    onChange={handleChange}
+                  ></textarea>
+                  {errors.message && <p className="text-red-600 text-sm mt-1">{errors.message}</p>}
+                </div>
+                <div className="text-center">
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-bold"
+                  >
+                    SUBMIT
+                  </button>
+                </div>
+              </form>
+            </div>
+            <ToastContainer position="top-center" transition={Flip} autoClose={3000} hideProgressBar={true} closeOnClick pauseOnHover draggable />
+          </div>
+        </div>     
+      </section>
+    </div>
+    </div>
+  );
+};
+
+export default Home;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Add global background color to the body */
+/* body {
+    @apply bg-gray-100;
+  } */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap');
+
+   body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .Someanimation {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(0, 255, 136, 0.1) 0%, transparent 70%),
+                        linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .Someanimation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(0, 255, 136, 0.3), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(0, 212, 255, 0.2), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.1), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(0, 255, 136, 0.2), transparent);
+            background-repeat: repeat;
+            background-size: 150px 100px;
+            animation: stars 20s linear infinite;
+        }
+
+        @keyframes stars {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+
+        /* Header */
+        .header {
+          color: #15008b;        
+          padding: 1rem 0;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .statNumber {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            align-self: center;
+            justify-content: center;
+        }
+        .smBoxShadow {
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+          align-self: center;
+          height: 80%;
+        }
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0.1;
+            align-self: center;
+        }
+
+        .about-visual .icon {
+            opacity: 0.8;
+            animation: pulse 4s ease-in-out infinite;
+            align-self: center;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        @keyframes slideInFromLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideInFromTop {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideInFromBottom {
+            from {
+                transform: translateY(-50%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            animation: slideInFromLeft .8s ease-out forwards;
+            animation-delay: 0s;
+        }
+        .slide-in-right {
+            opacity: 0;
+            animation: slideInFromRight .8s ease-out forwards;
+            animation-delay: 0s;
+        }
+        .slide-in-top {
+            opacity: 0;
+            animation: slideInFromTop .8s ease-out forwards;
+            animation-delay: 0s;
+        }
+        .slide-in-bottom {
+            opacity: 0;
+            animation: slideInFromBottom .8s ease-out forwards;
+            animation-delay: 0s;
+        }
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --dark-green: #065f46;
+            --gold: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #10b981 100%);
+            --gradient-secondary: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+        }
+        .value-card {
+            background: white;
+            border: 1px solid var(--gradient-primary);
+            border: 1px solid rgb(214, 214, 214);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+         .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        {/* <Link to="/About" className="text-white hover:text-green-600 relative group">
+              About Us
+              <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-green-500 transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+            <SatelliteDropdown />
+            <Link to="/RnI" className="text-white hover:text-green-600 relative group">
+              Research & Innovation
+              <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-green-500 transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+            <a href="#departments" className="text-white hover:text-green-600 relative group">
+              Departments
+              <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-green-500 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <Dropdown label="Media" items={["News", "Gallery", "Videos"]} />
+            <Link to="/Contact" className="text-white hover:text-green-600 relative group">
+              Contact Us
+              <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-green-500 transition-all duration-300 group-hover:w-full"></span>
+            </Link> */}
+        {/* <Route path="/About" element={<About />} />
+        <Route path="/Contact" element={<Contact />} />
+        <Route path="/Media" element={<Media />} />
+        <Route path="/Sat1" element={<Sat1 />} />
+        <Route path="/Sat2" element={<Sat2 />} />
+        <Route path="/SatX" element={<SatX />} />
+        <Route path="/RnI" element={<RnI />} /> */}
+
+
